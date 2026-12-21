@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>Giáng Sinh của bé iu 🎄</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#a4161a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{--red:#c1121f;--red-d:#8d0b14;--green:#1b4332;--green-m:#2d6a4f;--gold:#e9a400;--cream:#fdf6ec;--text:#2b1515;--muted:#5c3b3b}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Nunito',sans-serif;font-weight:700;color:var(--text);min-height:100vh;padding:18px 14px 40px;overflow-x:hidden;
+    background:radial-gradient(circle at 15% 8%,#ffe2e2 0,transparent 38%),radial-gradient(circle at 85% 85%,#dcefdc 0,transparent 42%),var(--cream)}
+  .wrap{max-width:560px;margin:0 auto}
+  .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+  .back{font:800 14px 'Nunito';color:var(--green);text-decoration:none;background:#fff;border:2px solid var(--green);padding:6px 12px;border-radius:999px}
+  h1{font-family:'Mali',cursive;font-size:30px;text-align:center;color:var(--red-d);line-height:1.25;margin:6px 0 2px}
+  .sub{text-align:center;color:var(--muted);font-size:15px;margin-bottom:14px}
+  .tabs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:14px}
+  .tabs button{font:800 14px 'Nunito';border:2px solid var(--green);background:#fff;color:var(--green);padding:8px 13px;border-radius:999px;cursor:pointer;touch-action:manipulation}
+  .tabs button.on{background:var(--red);border-color:var(--red);color:#fff}
+  .card{border-radius:22px;padding:16px;margin-bottom:16px;border:4px solid transparent;
+    background:linear-gradient(#fff,#fff) padding-box,repeating-linear-gradient(45deg,#c1121f 0 10px,#fff 10px 20px,#2d6a4f 20px 30px,#fff 30px 40px) border-box;
+    box-shadow:0 6px 22px rgba(141,11,20,.12)}
+  .card h2{font:800 18px 'Nunito';text-align:center;color:var(--green);margin-bottom:6px}
+  .hint{text-align:center;color:var(--muted);font-size:14px;margin:4px 0 10px}
+  .panel{display:none}.panel.on{display:block}
+  .btn{font:800 15px 'Nunito';border:none;border-radius:999px;padding:11px 18px;cursor:pointer;color:#fff;background:linear-gradient(135deg,var(--red),var(--red-d));touch-action:manipulation}
+  .btn.g{background:linear-gradient(135deg,var(--green-m),var(--green))}
+  .btn.w{background:#fff;color:var(--red-d);border:2px solid var(--red-d)}
+  .row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+
+  /* ---- advent calendar ---- */
+  .adv{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+  .day{position:relative;aspect-ratio:1;border:none;border-radius:12px;cursor:pointer;font:900 17px 'Nunito';color:#fff;touch-action:manipulation;
+    background:linear-gradient(90deg,transparent 42%,#ffd166 42% 58%,transparent 58%),linear-gradient(0deg,transparent 42%,#ffd166 42% 58%,transparent 58%),var(--red);
+    box-shadow:0 3px 0 var(--red-d)}
+  .day:nth-child(3n+2){background:linear-gradient(90deg,transparent 42%,#fff 42% 58%,transparent 58%),linear-gradient(0deg,transparent 42%,#fff 42% 58%,transparent 58%),var(--green-m);box-shadow:0 3px 0 var(--green)}
+  .day:nth-child(3n){background:linear-gradient(90deg,transparent 42%,#c1121f 42% 58%,transparent 58%),linear-gradient(0deg,transparent 42%,#c1121f 42% 58%,transparent 58%),#e9a400;box-shadow:0 3px 0 #a87500}
+  .day b{position:absolute;left:5px;top:3px;font-size:15px;text-shadow:0 1px 2px rgba(0,0,0,.5)}
+  .day.locked{filter:grayscale(.85) brightness(.85);cursor:default}
+  .day.locked::after{content:"🔒";position:absolute;right:4px;bottom:2px;font-size:13px}
+  .day.done{background:#fff!important;box-shadow:inset 0 0 0 2px var(--green-m)!important;color:var(--green)}
+  .day.done span{font-size:24px}
+  .day.today{outline:3px solid #ffd166;outline-offset:2px;animation:pulse 1s infinite alternate}
+  @keyframes pulse{to{transform:scale(1.06)}}
+  .modal{position:fixed;inset:0;background:rgba(30,10,10,.6);display:none;align-items:center;justify-content:center;z-index:50;padding:18px}
+  .modal.show{display:flex}
+  .mbox{background:#fff;border-radius:22px;padding:18px;max-width:380px;width:100%;text-align:center}
+  .gift{position:relative;width:240px;height:200px;margin:8px auto 6px;border-radius:14px;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;background:#fff8e6;box-shadow:inset 0 0 0 3px #f2d58a}
+  .gift .inside{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px}
+  .gift .inside .big{font-size:54px}
+  .strip{position:absolute;top:0;height:100%;transition:transform .9s cubic-bezier(.4,.1,.6,1),opacity .9s;
+    background:repeating-linear-gradient(135deg,#c1121f 0 14px,#d62839 14px 28px)}
+  .strip::after{content:"";position:absolute;inset:0;background:radial-gradient(circle,#fff 2px,transparent 3px) 0 0/22px 22px;opacity:.6}
+  .strip.torn{opacity:0}
+  .ribbonV{position:absolute;left:calc(50% - 14px);top:0;width:28px;height:100%;background:#ffd166;transition:opacity .5s;pointer-events:none}
+  .ribbonH{position:absolute;top:calc(50% - 14px);left:0;height:28px;width:100%;background:#ffd166;transition:opacity .5s;pointer-events:none}
+  .bow{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:46px;transition:opacity .5s;pointer-events:none}
+  .msg{font:700 18px 'Mali',cursive;color:var(--text);line-height:1.5;margin:8px 0 12px;white-space:pre-line;min-height:20px}
+  .bar{height:10px;border-radius:99px;background:#f1e3d3;overflow:hidden;margin:6px 30px}
+  .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--red),var(--gold))}
+
+  /* ---- tree ---- */
+  .treebox{position:relative;width:100%;max-width:360px;aspect-ratio:3/4;margin:0 auto;touch-action:none;user-select:none;-webkit-user-select:none;
+    background:linear-gradient(#173b6c,#0b1d3a);border-radius:18px;overflow:hidden}
+  .treebox svg{position:absolute;inset:0;width:100%;height:100%}
+  .orn{position:absolute;transform:translate(-50%,-50%);font-size:26px;line-height:1;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+  .ball{width:22px;height:22px;border-radius:50%;box-shadow:inset -4px -4px 0 rgba(0,0,0,.22),inset 3px 3px 0 rgba(255,255,255,.45)}
+  .treebox.lit .orn{animation:glow 1.2s infinite alternate}
+  .treebox.lit .orn:nth-child(3n){animation-delay:.4s}.treebox.lit .orn:nth-child(3n+1){animation-delay:.8s}
+  @keyframes glow{from{filter:drop-shadow(0 0 2px #fff6)}to{filter:drop-shadow(0 0 9px #ffe066) brightness(1.25)}}
+  .bulb{position:absolute;width:8px;height:8px;border-radius:50%;transform:translate(-50%,-50%);opacity:0;transition:opacity .4s;pointer-events:none}
+  .treebox.lit .bulb{opacity:1;animation:tw 1s infinite alternate}
+  @keyframes tw{from{opacity:.3}to{opacity:1;box-shadow:0 0 10px 3px currentColor}}
+  .palette{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:10px}
+  .palette .pi{width:44px;height:44px;border-radius:12px;background:#fff;border:2px solid var(--green-m);display:flex;align-items:center;justify-content:center;font-size:24px;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+  .dragging{position:fixed!important;z-index:80;pointer-events:none;transform:translate(-50%,-50%) scale(1.25)}
+  .tsnow{position:absolute;color:#fff;pointer-events:none;animation:tfall linear infinite;top:-10px}
+  @keyframes tfall{to{transform:translateY(500px)}}
+
+  /* ---- canvases ---- */
+  canvas{display:block;width:100%;border-radius:16px;touch-action:none;user-select:none;-webkit-user-select:none}
+  .stats{display:flex;justify-content:space-between;font:800 15px 'Nunito';color:var(--green);margin-bottom:6px}
+  .cwrap{position:relative}
+  .over{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:rgba(10,20,40,.55);border-radius:16px;color:#fff;text-align:center;padding:16px}
+  .over h3{font:700 24px 'Mali',cursive}
+  .over p{font-size:15px;line-height:1.5}
+  .over.hide{display:none}
+  .snowf{position:fixed;top:-20px;color:#8fb8d0;text-shadow:0 0 2px #fff;pointer-events:none;z-index:1;animation:fall linear infinite}
+  @keyframes fall{to{transform:translate(var(--sx),105vh) rotate(360deg)}}
+  .wrap{position:relative;z-index:2}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><a class="back" href="index.html#game">← Về trang chính</a><span style="font-size:26px">🎄</span></div>
+  <h1>Giáng Sinh của bé iu 🐷🎀</h1>
+  <p class="sub">Na Minion làm riêng cho em mùa Noel này 🎅</p>
+  <div class="tabs">
+    <button data-p="adv" class="on">🎁 Bóc quà</button>
+    <button data-p="tree">🎄 Cây thông</button>
+    <button data-p="sled">🦌 Tuần lộc</button>
+    <button data-p="snow">⛄ Người tuyết</button>
+  </div>
+
+  <!-- advent -->
+  <section class="panel on" id="p-adv">
+    <div class="card">
+      <h2>🎁 Mỗi ngày một hộp quà</h2>
+      <p class="hint">Mỗi ngày tháng 12 mở được một hộp. Hộp của ngày chưa tới thì còn khoá 🔒</p>
+      <div class="adv" id="adv"></div>
+    </div>
+  </section>
+
+  <!-- tree -->
+  <section class="panel" id="p-tree">
+    <div class="card">
+      <h2>🎄 Trang trí cây thông</h2>
+      <p class="hint">Kéo đồ trang trí lên cây. Kéo món đã treo ra ngoài để bỏ.</p>
+      <div class="treebox" id="tree"></div>
+      <div class="palette" id="pal"></div>
+      <div class="row">
+        <button class="btn" id="lightBtn">✨ Bật đèn</button>
+        <button class="btn w" id="clearBtn">🧹 Gỡ hết</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- sled -->
+  <section class="panel" id="p-sled">
+    <div class="card">
+      <h2>🦌 Tuần lộc Minion kéo xe</h2>
+      <div class="stats"><span id="sScore">🎁 0</span><span id="sLevel">Màn 1</span><span id="sLives">❤️❤️❤️</span></div>
+      <div class="cwrap">
+        <canvas id="sledC" width="520" height="340"></canvas>
+        <div class="over" id="sledO">
+          <h3>🦌🛷🐷</h3>
+          <p>Giữ ngón tay trên màn hình để bay lên, thả ra để hạ xuống.<br>Nhặt 🎁 (+1) và ⭐ (+3). Né 🌲 và mây ⛈️.</p>
+          <p id="sledBest"></p>
+          <button class="btn" id="sledStart">Bắt đầu</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- snowman -->
+  <section class="panel" id="p-snow">
+    <div class="card">
+      <h2>⛄ Chồng người tuyết</h2>
+      <div class="stats"><span id="nScore">Tầng 0</span><span id="nMsg"></span><span id="nBest"></span></div>
+      <div class="cwrap">
+        <canvas id="snowC" width="360" height="480"></canvas>
+        <div class="over" id="snowO">
+          <h3>⛄</h3>
+          <p>Cục tuyết chạy qua lại. Chạm để thả xuống.<br>Lệch ra ngoài thì phần đó rơi mất, cục sau nhỏ dần.<br>Thả trúng chính giữa thì không bị nhỏ đi!</p>
+          <button class="btn" id="snowStart">Bắt đầu</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="modal" id="modal">
+  <div class="mbox">
+    <h2 id="mTitle" style="font:800 18px Nunito;color:#8d0b14"></h2>
+    <div class="gift" id="gift"></div>
+    <div class="bar" id="gbar"><i id="gprog"></i></div>
+    <p class="hint" id="gHint">Vuốt qua vuốt lại để xé giấy gói 👆</p>
+    <div class="msg" id="gMsg"></div>
+    <button class="btn g" id="mClose">Đóng</button>
+  </div>
+</div>
+
+<script src="qua.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const store = {
+  get(k, d){ try { const v = localStorage.getItem("noel_" + k); return v == null ? d : JSON.parse(v); } catch(e){ return d; } },
+  set(k, v){ try { localStorage.setItem("noel_" + k, JSON.stringify(v)); } catch(e){} }
+};
+const rnd = (a, b) => a + Math.random() * (b - a);
+
+/* page snow */
+for (let i = 0; i < 22; i++){
+  const s = document.createElement("span"); s.className = "snowf"; s.textContent = "❄";
+  s.style.left = rnd(0,100) + "vw"; s.style.fontSize = rnd(8,20) + "px"; s.style.opacity = rnd(.4,1);
+  s.style.setProperty("--sx", rnd(-60,60) + "px"); s.style.animationDuration = rnd(8,16) + "s"; s.style.animationDelay = -rnd(0,16) + "s";
+  document.body.appendChild(s);
+}
+
+/* burst of little emoji */
+function burst(x, y, n, items){
+  items = items || ["❄️","⭐","🎁","💗","🐷🎀","🍌","✨"];
+  for (let i = 0; i < n; i++){
+    const s = document.createElement("span");
+    s.textContent = items[Math.floor(Math.random()*items.length)];
+    s.style.cssText = `position:fixed;left:${x}px;top:${y}px;font-size:${rnd(18,28)}px;z-index:90;pointer-events:none;transition:transform 1.4s cubic-bezier(.2,.8,.3,1),opacity 1.4s`;
+    document.body.appendChild(s);
+    requestAnimationFrame(() => { s.style.transform = `translate(${rnd(-140,140)}px,${rnd(-200,-40)}px) rotate(${rnd(-90,90)}deg)`; s.style.opacity = 0; });
+    setTimeout(() => s.remove(), 1500);
+  }
+}
+
+/* tabs */
+let current = "adv";
+document.querySelectorAll(".tabs button").forEach(b => b.onclick = () => {
+  document.querySelectorAll(".tabs button").forEach(x => x.classList.toggle("on", x === b));
+  document.querySelectorAll(".panel").forEach(p => p.classList.toggle("on", p.id === "p-" + b.dataset.p));
+  current = b.dataset.p;
+  if (current !== "sled") sled.pause();
+});
+
+/* ================= advent calendar ================= */
+const opened = store.get("opened", []);
+function unlockedDay(){
+  const d = new Date(), q = new URLSearchParams(location.search);
+  if (q.get("all") === "1") return 31;
+  if (d.getMonth() === 11) return d.getDate();
+  return 31; // outside December every box can be opened
+}
+function renderAdv(){
+  const box = $("adv"); box.innerHTML = "";
+  const max = unlockedDay(), today = new Date().getMonth() === 11 ? new Date().getDate() : -1;
+  QUA.forEach((q, i) => {
+    const b = document.createElement("button");
+    const done = opened.includes(q.d), locked = q.d > max;
+    b.className = "day" + (done ? " done" : "") + (locked ? " locked" : "") + (q.d === today && !done ? " today" : "");
+    b.innerHTML = `<b>${q.d}</b>` + (done ? `<span>${q.i}</span>` : "");
+    b.onclick = () => {
+      if (locked){ b.animate([{transform:"translateX(0)"},{transform:"translateX(-5px)"},{transform:"translateX(5px)"},{transform:"translateX(0)"}], {duration:300}); return; }
+      openGift(q);
+    };
+    box.appendChild(b);
+  });
+}
+let tear = 0, tearing = null, lastX = null, lastY = null;
+function openGift(q){
+  const done = opened.includes(q.d);
+  $("mTitle").textContent = `🎁 Quà ngày ${q.d}/12`;
+  const g = $("gift"); g.innerHTML = "";
+  const inside = document.createElement("div"); inside.className = "inside";
+  inside.innerHTML = `<div class="big"></div>`; inside.querySelector(".big").textContent = q.i;
+  g.appendChild(inside);
+  const N = 8;
+  for (let k = 0; k < N; k++){
+    const s = document.createElement("div"); s.className = "strip";
+    s.style.left = (k * 100 / N) + "%"; s.style.width = (100 / N + 0.5) + "%";
+    g.appendChild(s);
+  }
+  ["ribbonV","ribbonH"].forEach(c => { const r = document.createElement("div"); r.className = c; g.appendChild(r); });
+  const bow = document.createElement("div"); bow.className = "bow"; bow.textContent = "🎀"; g.appendChild(bow);
+  tear = 0; $("gprog").style.width = "0";
+  $("gMsg").textContent = ""; $("gHint").style.display = ""; $("gbar").style.display = "";
+  tearing = q;
+  $("modal").classList.add("show");
+  if (done) finishTear(true);
+}
+function finishTear(quiet){
+  const g = $("gift"), q = tearing;
+  g.querySelectorAll(".strip").forEach((s,k) => { s.classList.add("torn"); s.style.transform = `translate(${rnd(-60,60)}px,${rnd(160,260)}px) rotate(${rnd(-60,60)}deg)`; });
+  g.querySelectorAll(".ribbonV,.ribbonH,.bow").forEach(x => x.style.opacity = 0);
+  $("gMsg").textContent = q.t; $("gHint").style.display = "none"; $("gbar").style.display = "none";
+  if (!quiet){
+    const r = g.getBoundingClientRect(); burst(r.left + r.width/2, r.top + r.height/2, 18);
+    if (!opened.includes(q.d)){ opened.push(q.d); store.set("opened", opened); renderAdv(); }
+  }
+  tearing = null;
+}
+$("gift").addEventListener("pointerdown", e => { lastX = e.clientX; lastY = e.clientY; $("gift").setPointerCapture(e.pointerId); });
+$("gift").addEventListener("pointermove", e => {
+  if (!tearing || lastX == null) return;
+  const d = Math.hypot(e.clientX - lastX, e.clientY - lastY); lastX = e.clientX; lastY = e.clientY;
+  tear = Math.min(1, tear + d / 900);
+  $("gprog").style.width = (tear * 100) + "%";
+  const strips = [...$("gift").querySelectorAll(".strip")];
+  const n = Math.floor(tear * strips.length);
+  // tear strips off in a shuffled-looking order
+  const orderS = [3,6,1,4,7,0,5,2];
+  for (let k = 0; k < n && k < strips.length; k++){
+    const s = strips[orderS[k] % strips.length];
+    if (!s.classList.contains("torn")){ s.classList.add("torn"); s.style.transform = `translate(${rnd(-50,50)}px,${rnd(160,260)}px) rotate(${rnd(-60,60)}deg)`; }
+  }
+  if (tear >= 1) finishTear(false);
+});
+["pointerup","pointercancel"].forEach(t => $("gift").addEventListener(t, () => { lastX = null; }));
+$("mClose").onclick = () => $("modal").classList.remove("show");
+$("modal").onclick = e => { if (e.target.id === "modal") $("modal").classList.remove("show"); };
+renderAdv();
+
+/* ================= tree ================= */
+const TREE = $("tree");
+TREE.innerHTML = `<svg viewBox="0 0 300 400" preserveAspectRatio="none">
+  <circle cx="40" cy="40" r="2" fill="#fff"/><circle cx="260" cy="70" r="1.5" fill="#fff"/><circle cx="230" cy="25" r="2" fill="#fff"/><circle cx="70" cy="110" r="1.5" fill="#fff"/>
+  <ellipse cx="150" cy="392" rx="160" ry="26" fill="#eef4fb"/>
+  <rect x="134" y="330" width="32" height="44" fill="#6b3b1f"/>
+  <polygon points="150,40 245,170 55,170" fill="#2d6a4f"/>
+  <polygon points="150,100 268,260 32,260" fill="#24583f"/>
+  <polygon points="150,170 288,345 12,345" fill="#1b4332"/>
+</svg>`;
+const ORN = [
+  {k:"r", c:"#e63946"}, {k:"r", c:"#ffd166"}, {k:"r", c:"#4cc9f0"}, {k:"r", c:"#c77dff"},
+  {k:"e", c:"⭐"}, {k:"e", c:"🎀"}, {k:"e", c:"🔔"}, {k:"e", c:"🍬"}, {k:"e", c:"🧦"},
+  {k:"e", c:"🐷"}, {k:"e", c:"🍌"}, {k:"e", c:"💗"}, {k:"e", c:"🎁"}, {k:"e", c:"❄️"}
+];
+let deco = store.get("tree", []);
+let lit = store.get("lit", false);
+// little lights in a zig-zag garland
+const bulbCols = ["#ff4d6d","#ffd166","#06d6a0","#4cc9f0"];
+[[150,70],[120,110],[180,115],[105,150],[195,155],[85,200],[150,205],[215,205],[70,240],[230,245],[120,250],[60,290],[240,290],[100,300],[200,300],[150,290],[40,330],[260,330],[110,335],[190,335]].forEach(([x,y],i) => {
+  const b = document.createElement("span"); b.className = "bulb";
+  b.style.left = (x/3) + "%"; b.style.top = (y/4) + "%"; b.style.background = bulbCols[i%4]; b.style.color = bulbCols[i%4];
+  b.style.animationDelay = (i%4)*.25 + "s"; TREE.appendChild(b);
+});
+for (let i = 0; i < 14; i++){
+  const s = document.createElement("span"); s.className = "tsnow"; s.textContent = "•";
+  s.style.left = rnd(0,100) + "%"; s.style.fontSize = rnd(6,12) + "px"; s.style.animationDuration = rnd(5,10) + "s"; s.style.animationDelay = -rnd(0,10) + "s";
+  TREE.appendChild(s);
+}
+function makeOrn(o){
+  const e = document.createElement("div"); e.className = "orn";
+  if (o.k === "r"){ e.innerHTML = `<div class="ball" style="background:${o.c}"></div>`; }
+  else e.textContent = o.c;
+  return e;
+}
+function drawTree(){
+  TREE.querySelectorAll(".orn").forEach(x => x.remove());
+  deco.forEach((o, i) => {
+    const e = makeOrn(o); e.style.left = o.x + "%"; e.style.top = o.y + "%";
+    e.addEventListener("pointerdown", ev => startDrag(ev, o, i));
+    TREE.appendChild(e);
+  });
+  TREE.classList.toggle("lit", lit);
+  $("lightBtn").textContent = lit ? "🌙 Tắt đèn" : "✨ Bật đèn";
+}
+let drag = null;
+function startDrag(ev, o, index){
+  ev.preventDefault();
+  const g = makeOrn(o); g.classList.add("dragging");
+  g.style.left = ev.clientX + "px"; g.style.top = ev.clientY + "px";
+  document.body.appendChild(g);
+  drag = {o, index, g};
+  if (index != null){ deco.splice(index, 1); drawTree(); }
+}
+document.addEventListener("pointermove", ev => { if (!drag) return; drag.g.style.left = ev.clientX + "px"; drag.g.style.top = ev.clientY + "px"; });
+document.addEventListener("pointerup", ev => {
+  if (!drag) return;
+  const r = TREE.getBoundingClientRect();
+  const x = (ev.clientX - r.left) / r.width * 100, y = (ev.clientY - r.top) / r.height * 100;
+  if (x > 2 && x < 98 && y > 2 && y < 98){
+    deco.push({k: drag.o.k, c: drag.o.c, x: +x.toFixed(1), y: +y.toFixed(1)});
+    if (deco.length === 1 || deco.length % 10 === 0) burst(ev.clientX, ev.clientY, 6, ["✨","⭐","❄️"]);
+  }
+  drag.g.remove(); drag = null;
+  store.set("tree", deco); drawTree();
+});
+ORN.forEach(o => {
+  const p = document.createElement("div"); p.className = "pi";
+  p.appendChild(makeOrn(o)).style.position = "static";
+  p.firstChild.style.transform = "none";
+  p.addEventListener("pointerdown", ev => startDrag(ev, o, null));
+  $("pal").appendChild(p);
+});
+$("lightBtn").onclick = e => { lit = !lit; store.set("lit", lit); drawTree(); if (lit) burst(e.clientX, e.clientY, 8, ["✨","⭐","💡"]); };
+$("clearBtn").onclick = () => { if (!deco.length) return; deco = []; store.set("tree", deco); drawTree(); };
+drawTree();
+
+/* ================= sled game ================= */
+const sled = (() => {
+  const c = $("sledC"), x = c.getContext("2d"), W = c.width, H = c.height, GROUND = H - 34;
+  let P, objs, score, lives, level, speed, t, running = false, hold = false, raf = null, hurt = 0, last = 0, spawnT = 0;
+  let best = store.get("sledBest", 0);
+  const stars = Array.from({length: 40}, () => [rnd(0,W), rnd(0,GROUND-60), rnd(.5,1.8)]);
+  const hills = Array.from({length: 8}, (_, i) => [i * 90, rnd(30,60)]);
+  $("sledBest").textContent = best ? `Kỷ lục: ${best} 🎁` : "";
+  function reset(){ P = {y: H/2, v: 0}; objs = []; score = 0; lives = 3; level = 1; speed = 2.6; t = 0; hurt = 0; spawnT = 0; hud(); }
+  function hud(){ $("sScore").textContent = "🎁 " + score; $("sLevel").textContent = "Màn " + level; $("sLives").textContent = "❤️".repeat(Math.max(0,lives)) + "🤍".repeat(3 - Math.max(0,lives)); }
+  function spawn(){
+    const r = Math.random();
+    if (r < .42) objs.push({t:"gift", e:"🎁", x:W+20, y:rnd(40, GROUND-30), r:16, bob:rnd(0,6)});
+    else if (r < .52) objs.push({t:"star", e:"⭐", x:W+20, y:rnd(30, GROUND-80), r:16, bob:rnd(0,6)});
+    else if (r < .78) objs.push({t:"tree", e:"🌲", x:W+30, y:GROUND - 26, r:24, size:rnd(48,70)});
+    else objs.push({t:"cloud", e:"⛈️", x:W+30, y:rnd(30, GROUND-120), r:22, size:44});
+  }
+  function step(dt){
+    t += dt;
+    P.v += (hold ? -0.42 : 0.32) * dt; P.v = Math.max(-5, Math.min(5, P.v));
+    P.y += P.v * dt;
+    if (P.y < 22){ P.y = 22; P.v = 0; }
+    if (P.y > GROUND - 14){ P.y = GROUND - 14; P.v = 0; }
+    spawnT -= dt;
+    if (spawnT <= 0){ spawn(); spawnT = rnd(38, 70) / (0.7 + level * 0.15); }
+    const px = 92;
+    objs.forEach(o => {
+      o.x -= speed * dt;
+      if (o.t === "tree"){ if (o.y + 20 < GROUND - (o.size - 48) / 2) {} }
+      const oy = o.t === "tree" ? GROUND - o.size * 0.45 : o.y + Math.sin((t + o.bob * 10) / 12) * 4;
+      const dx = o.x - px, dy = oy - P.y, rr = (o.t === "tree" ? o.size * 0.33 : o.r) + 16;
+      if (!o.hit && dx * dx + dy * dy < rr * rr){
+        if (o.t === "gift" || o.t === "star"){
+          o.hit = true; score += o.t === "star" ? 3 : 1;
+          const r = c.getBoundingClientRect();
+          burst(r.left + o.x / W * r.width, r.top + oy / H * r.height, 4, o.t === "star" ? ["⭐","✨"] : ["🎁","💗"]);
+          const nl = 1 + Math.floor(score / 20);
+          if (nl > level){ level = nl; speed = 2.6 + (level - 1) * 0.5; }
+          hud();
+        } else if (hurt <= 0){
+          o.hit = true; lives--; hurt = 70; hud();
+          if (navigator.vibrate) navigator.vibrate(80);
+          if (lives <= 0) return over();
+        }
+      }
+    });
+    objs = objs.filter(o => o.x > -60 && !(o.hit && (o.t === "gift" || o.t === "star")));
+    if (hurt > 0) hurt -= dt;
+  }
+  function draw(){
+    const g = x.createLinearGradient(0,0,0,H); g.addColorStop(0,"#0b1d3a"); g.addColorStop(1,"#274c7a");
+    x.fillStyle = g; x.fillRect(0,0,W,H);
+    x.fillStyle = "#fff"; stars.forEach(([sx,sy,sr]) => { x.globalAlpha = .5 + .5 * Math.sin(t/20 + sx); x.beginPath(); x.arc(sx,sy,sr,0,7); x.fill(); }); x.globalAlpha = 1;
+    x.fillStyle = "#fff8d6"; x.beginPath(); x.arc(W - 60, 50, 22, 0, 7); x.fill();
+    x.fillStyle = "#0b1d3a"; x.beginPath(); x.arc(W - 50, 44, 20, 0, 7); x.fill();
+    x.fillStyle = "#cfe0f2";
+    hills.forEach(h => { const hx = ((h[0] - t * speed * .3) % 720 + 720) % 720 - 90; x.beginPath(); x.ellipse(hx, GROUND, 80, h[1], 0, Math.PI, 0); x.fill(); });
+    x.fillStyle = "#f4f8fc"; x.fillRect(0, GROUND, W, H - GROUND);
+    x.textAlign = "center"; x.textBaseline = "middle";
+    objs.forEach(o => {
+      if (o.t === "tree"){ x.font = `${o.size}px serif`; x.fillText(o.e, o.x, GROUND - o.size * 0.45); }
+      else { x.font = `${o.t === "cloud" ? 44 : 30}px serif`; x.fillText(o.e, o.x, o.y + Math.sin((t + o.bob * 10) / 12) * 4); }
+    });
+    if (hurt <= 0 || Math.floor(hurt / 6) % 2 === 0){
+      const tilt = P.v * 0.05;
+      x.save(); x.translate(92, P.y); x.rotate(tilt);
+      x.font = "30px serif"; x.fillText("🛷", -10, 6); x.font = "22px serif"; x.fillText("🐷", -12, -12); x.font = "14px serif"; x.fillText("🎀", -4, -24);
+      x.font = "30px serif"; x.fillText("🦌", 30, 0);
+      x.restore();
+      x.fillStyle = "#ffd166"; x.globalAlpha = .7;
+      for (let i = 0; i < 5; i++){ x.beginPath(); x.arc(60 - i * 10 - (t * 2) % 10, P.y + 10 + Math.sin(t / 4 + i) * 3, 2.4 - i * .35, 0, 7); x.fill(); }
+      x.globalAlpha = 1;
+    }
+  }
+  function loop(ts){
+    if (!running) return;
+    const dt = Math.min(3, (ts - last) / 16.67 || 1); last = ts;
+    step(dt); if (running) draw();
+    raf = requestAnimationFrame(loop);
+  }
+  function start(){ reset(); $("sledO").classList.add("hide"); running = true; last = performance.now(); raf = requestAnimationFrame(loop); }
+  function over(){
+    running = false; draw();
+    if (score > best){ best = score; store.set("sledBest", best); }
+    $("sledO").classList.remove("hide");
+    $("sledO").querySelector("h3").textContent = score >= best && score > 0 ? "🏆 Kỷ lục mới!" : "Hết lượt rồi 🥺";
+    $("sledBest").textContent = `Lần này: ${score} 🎁 · Kỷ lục: ${best} 🎁`;
+    $("sledStart").textContent = "Chơi lại";
+  }
+  function pause(){ if (running){ running = false; $("sledO").classList.remove("hide"); $("sledO").querySelector("h3").textContent = "Tạm dừng ⏸️"; $("sledStart").textContent = "Chơi tiếp"; $("sledStart").dataset.resume = "1"; } }
+  function resume(){ $("sledO").classList.add("hide"); running = true; last = performance.now(); raf = requestAnimationFrame(loop); }
+  $("sledStart").onclick = () => { if ($("sledStart").dataset.resume){ delete $("sledStart").dataset.resume; resume(); } else start(); };
+  c.addEventListener("pointerdown", e => { e.preventDefault(); hold = true; });
+  ["pointerup","pointercancel","pointerleave"].forEach(ev => c.addEventListener(ev, () => hold = false));
+  addEventListener("keydown", e => { if (e.code === "Space" && current === "sled"){ hold = true; e.preventDefault(); } });
+  addEventListener("keyup", e => { if (e.code === "Space") hold = false; });
+  reset(); draw();
+  return {pause, _state: () => ({score, lives, running})};
+})();
+
+/* ================= snowman stack ================= */
+const snowman = (() => {
+  const c = $("snowC"), x = c.getContext("2d"), W = c.width, H = c.height, BASE = H - 40;
+  let stack, cur, cam, camT, running = false, falling, msgT = 0, best = store.get("snowBest", 0), lastTs = 0;
+  $("nBest").textContent = best ? "Kỷ lục " + best : "";
+  const flakes = Array.from({length: 40}, () => [rnd(0,W), rnd(0,H), rnd(1,2.5), rnd(.3,1)]);
+  const hOf = w => Math.max(18, w * 0.62);
+  function reset(){
+    stack = [{x: W/2, w: 150, y: BASE - hOf(150)/2}];
+    cam = 0; camT = 0; falling = []; newBall();
+    $("nScore").textContent = "Tầng 0"; $("nMsg").textContent = "";
+  }
+  function topY(){ const t = stack[stack.length-1]; return t.y - hOf(t.w)/2; }
+  function newBall(){
+    const t = stack[stack.length-1];
+    const sp = 2.2 + Math.min(4, stack.length * 0.18);
+    const left = Math.random() < .5;
+    cur = {x: left ? t.w/2 - 20 : W - t.w/2 + 20, w: t.w, dir: left ? 1 : -1, sp};
+    cur.y = topY() - hOf(cur.w)/2 - 70;
+  }
+  function drop(){
+    if (!running || cur.dropping) return;
+    cur.dropping = true; cur.vy = 0; cur.targetY = topY() - hOf(cur.w)/2;
+  }
+  function land(){
+    const t = stack[stack.length-1];
+    const l = Math.max(cur.x - cur.w/2, t.x - t.w/2), r = Math.min(cur.x + cur.w/2, t.x + t.w/2);
+    if (r - l < 8){ falling.push({x: cur.x, y: cur.y, w: cur.w, vy: 0, vx: cur.x < t.x ? -1.5 : 1.5}); cur = null; return over(); }
+    let nx = (l + r) / 2, nw = r - l;
+    if (Math.abs(cur.x - t.x) < 5){ nx = t.x; nw = t.w; msg("Hoàn hảo! ✨"); const b = c.getBoundingClientRect(); burst(b.left + nx / W * b.width, b.top + (cur.y - cam) / H * b.height, 6, ["✨","❄️","⭐"]); }
+    else {
+      // the overhanging part falls off
+      const offL = cur.x - cur.w/2 < l, cutW = cur.w - nw;
+      if (cutW > 1) falling.push({x: offL ? l - cutW/2 : r + cutW/2, y: cur.y, w: cutW, vy: 0, vx: offL ? -1.2 : 1.2, piece: true});
+    }
+    stack.push({x: nx, w: nw, y: t.y - hOf(t.w)/2 - hOf(nw)/2 + 4});
+    const n = stack.length - 1;
+    $("nScore").textContent = "Tầng " + n;
+    if (n % 5 === 0) msg(["Cao quá trời! ⛄","Giỏi ghê bé iu 🐷🎀","Minion vỗ tay 👏🍌"][Math.floor(n/5) % 3]);
+    const ty = stack[stack.length-1].y;
+    if (ty - camT < H * 0.45) camT = ty - H * 0.45;
+    newBall();
+  }
+  function msg(s){ $("nMsg").textContent = s; msgT = 90; }
+  function ballDraw(b, face, isTop){
+    const h = hOf(b.w), y = b.y - cam;
+    x.fillStyle = "#ffffff"; x.strokeStyle = "#9fb7cc"; x.lineWidth = 2;
+    x.beginPath(); x.ellipse(b.x, y, b.w/2, h/2, 0, 0, 7); x.fill(); x.stroke();
+    x.fillStyle = "rgba(160,190,215,.35)"; x.beginPath(); x.ellipse(b.x + b.w*0.12, y + h*0.15, b.w*0.32, h*0.28, 0, 0, 7); x.fill();
+    if (face){
+      const s = Math.max(.5, Math.min(1.2, b.w / 90));
+      x.fillStyle = "#222"; x.beginPath(); x.arc(b.x - 9*s, y - 4*s, 3*s, 0, 7); x.arc(b.x + 9*s, y - 4*s, 3*s, 0, 7); x.fill();
+      x.fillStyle = "#f77f00"; x.beginPath(); x.moveTo(b.x, y); x.lineTo(b.x + 18*s, y + 3*s); x.lineTo(b.x, y + 5*s); x.fill();
+      x.fillStyle = "#ff8fab"; x.globalAlpha = .6; x.beginPath(); x.arc(b.x - 14*s, y + 5*s, 3.5*s, 0, 7); x.arc(b.x + 14*s, y + 5*s, 3.5*s, 0, 7); x.fill(); x.globalAlpha = 1;
+      if (isTop){ x.font = `${Math.round(30*s)}px serif`; x.textAlign = "center"; x.textBaseline = "bottom"; x.fillText("🎩", b.x, y - h/2 + 6*s); }
+    } else {
+      x.fillStyle = "#3a2a2a";
+      for (let k = -1; k <= 1; k++){ x.beginPath(); x.arc(b.x, y + k * h * 0.22, Math.max(1.5, h*0.05), 0, 7); x.fill(); }
+    }
+  }
+  function draw(){
+    const g = x.createLinearGradient(0,0,0,H); g.addColorStop(0,"#16325c"); g.addColorStop(1,"#3d6ea5");
+    x.fillStyle = g; x.fillRect(0,0,W,H);
+    x.fillStyle = "#fff"; flakes.forEach(f => { x.globalAlpha = f[3]; x.beginPath(); x.arc(f[0], ((f[1] - cam*0.2) % H + H) % H, f[2], 0, 7); x.fill(); }); x.globalAlpha = 1;
+    x.fillStyle = "#eef4fb"; x.fillRect(0, BASE - cam, W, H);
+    stack.forEach((b, i) => { if (i === 0) return; });
+    stack.forEach((b, i) => ballDraw(b, i === stack.length - 1 && stack.length > 1, i === stack.length - 1 && stack.length > 1));
+    if (stack.length >= 3){ // scarf on the ball below the head
+      const b = stack[stack.length - 2], y = b.y - cam - hOf(b.w)/2 + 4;
+      x.fillStyle = "#c1121f"; x.fillRect(b.x - b.w*0.42, y - 4, b.w*0.84, 9);
+      x.fillRect(b.x + b.w*0.15, y, 9, 22);
+    }
+    if (cur) ballDraw(cur, false, false);
+    falling.forEach(f => ballDraw(f, false, false));
+  }
+  function loop(ts){
+    const dt = Math.min(3, (ts - lastTs) / 16.67 || 1); lastTs = ts;
+    if (cur){
+      if (cur.dropping){
+        cur.vy += 0.9 * dt; cur.y += cur.vy * dt;
+        if (cur.y >= cur.targetY){ cur.y = cur.targetY; land(); }
+      } else {
+        cur.x += cur.dir * cur.sp * dt;
+        if (cur.x > W - cur.w/2 + 20) cur.dir = -1;
+        if (cur.x < cur.w/2 - 20) cur.dir = 1;
+        cur.y = topY() - hOf(cur.w)/2 - 70;
+      }
+    }
+    falling.forEach(f => { f.vy += 0.6 * dt; f.y += f.vy * dt; f.x += f.vx * dt; });
+    falling = falling.filter(f => f.y - cam < H + 80);
+    cam += (camT - cam) * 0.12 * dt;
+    if (msgT > 0){ msgT -= dt; if (msgT <= 0) $("nMsg").textContent = ""; }
+    draw();
+    if (running || falling.length) requestAnimationFrame(loop);
+  }
+  function start(){ reset(); running = true; $("snowO").classList.add("hide"); lastTs = performance.now(); requestAnimationFrame(loop); }
+  function over(){
+    running = false;
+    const n = stack.length - 1;
+    if (n > best){ best = n; store.set("snowBest", best); }
+    $("nBest").textContent = "Kỷ lục " + best;
+    setTimeout(() => {
+      $("snowO").classList.remove("hide");
+      $("snowO").querySelector("h3").textContent = n >= best && n > 0 ? `🏆 Kỷ lục mới: ${n} tầng!` : `Người tuyết cao ${n} tầng ⛄`;
+      $("snowO").querySelector("p").textContent = n >= 15 ? "Trên 15 tầng! Bé iu thắng chị rồi 🐷🎀" : "Chạm để thả. Thả trúng giữa thì cục tuyết không nhỏ đi.";
+      $("snowStart").textContent = "Chơi lại";
+    }, 700);
+  }
+  $("snowStart").onclick = start;
+  c.addEventListener("pointerdown", e => { e.preventDefault(); drop(); });
+  addEventListener("keydown", e => { if (e.code === "Space" && current === "snow"){ e.preventDefault(); drop(); } });
+  reset(); draw();
+  return {_state: () => ({n: stack.length - 1, running})};
+})();
+</script>
+</body>
+</html>
